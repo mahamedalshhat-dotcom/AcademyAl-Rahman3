@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="أكاديمية الرحمن لتعليم القرآن الكريم - نوفر باقات تعليمية متنوعة لجميع الأعمار">
+    <meta name="keywords" content="القرآن, التعليم, التحفيظ, التجويد, أكاديمية الرحمن">
+    <title>أكاديمية الرحمن لتعليم القرآن الكريم</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-quran"></i>
+            </div>
+            <div>
+                <h1>أكاديمية الرحمن لتعليم القرآن الكريم</h1>
+                <p>نور القرآن يهدي قلوبنا</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <button onclick="showSection('student')"><i class="fas fa-user-graduate"></i> لوحة الطالب</button>
+        <button onclick="showSection('packages')"><i class="fas fa-book"></i> الباقات</button>
+        <button onclick="showSection('payment')"><i class="fas fa-credit-card"></i> الدفع</button>
+        <button onclick="showSection('about')"><i class="fas fa-info-circle"></i> عن الأكاديمية</button>
+        <button onclick="showSection('contact')"><i class="fas fa-envelope"></i> التواصل</button>
+        <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+    </nav>
+
+    <main>
+        <!-- صفحة الطالب -->
+        <section id="student" class="active">
+            <h2>لوحة الطالب</h2>
+            
+            <div class="student-profile">
+                <div class="profile-card">
+                    <img src="https://via.placeholder.com/150" alt="صورة الطالب" class="profile-image" id="profileImage">
+                    <div class="profile-upload">
+                        <label for="uploadImage"><i class="fas fa-camera"></i> تغيير الصورة</label>
+                        <input type="file" id="uploadImage" accept="image/*" onchange="updateProfileImage(event)">
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="studentName">محمد أحمد</h3>
+                        <p id="studentEmail">mohamed@example.com</p>
+                        <p id="studentPhone">+20 123 456 7890</p>
+                        <p id="studentLevel">المستوى: متقدم</p>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-chart-line"></i> تقدمي في البرنامج</h3>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%;">65%</div>
+                        </div>
+                        <div class="progress-info">
+                            <span>إجمالي التقدم</span>
+                            <span>13/20 حصة</span>
+                        </div>
+                    </div>
+                    
+                    <div class="level-container">
+                        <div class="level-title">
+                            <span class="level-name">المستوى الحالي: المتقدم</span>
+                            <span class="level-progress">65%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%;">65%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="level-container">
+                        <div class="level-title">
+                            <span class="level-name">المستوى التالي: الخبير</span>
+                            <span class="level-progress">35% متبقية</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 35%;">35%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="student-dashboard">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-award"></i> الشارات والإنجازات</h3>
+                    <div class="badges-container">
+                        <div class="badge unlocked">
+                            <i class="fas fa-star"></i>
+                            <div class="badge-name">الطالب المثالي</div>
+                            <div class="badge-desc">إكمال 10 حصص بنجاح</div>
+                        </div>
+                        <div class="badge unlocked">
+                            <i class="fas fa-medal"></i>
+                            <div class="badge-name">الحافظ المتميز</div>
+                            <div class="badge-desc">حفظ 3 أجزاء</div>
+                        </div>
+                        <div class="badge locked">
+                            <i class="fas fa-crown"></i>
+                            <div class="badge-name">خبير التجويد</div>
+                            <div class="badge-desc">إتقان جميع أحكام التجويد</div>
+                        </div>
+                        <div class="badge locked">
+                            <i class="fas fa-trophy"></i>
+                            <div class="badge-name">الطالب المثالي</div>
+                            <div class="badge-desc">إكمال جميع المستويات</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-calendar-alt"></i> الحصص القادمة</h3>
+                    <ul class="classes-list">
+                        <li class="class-item">
+                            <span class="class-date">السبت 15 أكتوبر - 5:00 مساءً</span>
+                            <span class="class-status status-upcoming">قادمة</span>
+                        </li>
+                        <li class="class-item">
+                            <span class="class-date">الإثنين 17 أكتوبر - 5:00 مساءً</span>
+                            <span class="class-status status-upcoming">قادمة</span>
+                        </li>
+                        <li class="class-item">
+                            <span class="class-date">الأربعاء 19 أكتوبر - 5:00 مساءً</span>
+                            <span class="class-status status-upcoming">قادمة</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="chat-container">
+                <div class="chat-header">
+                    <i class="fas fa-comments"></i>
+                    <h3>الدردشة مع المشرف</h3>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message received">
+                        <div class="message-text">مرحباً محمد، كيف يمكنني مساعدتك اليوم؟</div>
+                        <div class="message-time">10:30 صباحاً</div>
+                    </div>
+                    <div class="message sent">
+                        <div class="message-text">أهلاً، أريد الاستفسار عن موعد الحصة القادمة</div>
+                        <div class="message-time">10:32 صباحاً</div>
+                    </div>
+                    <div class="message received">
+                        <div class="message-text">الحصة القادمة يوم السبت 15 أكتوبر الساعة 5:00 مساءً</div>
+                        <div class="message-time">10:33 صباحاً</div>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="اكتب رسالتك هنا...">
+                    <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i> إرسال</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الباقات -->
+        <section id="packages">
+            <h2>الباقات التعليمية</h2>
+            
+            <!-- باقات مصر -->
+            <div class="programs">
+                <div class="card">
+                    <h3>برنامج الناشئين</h3>
+                    <ul>
+                        <li>500 جنيه / 8 حصة</li>
+                        <li>800 جنيه / 12 حصة</li>
+                        <li>1200 جنيه / 16 حصة</li>
+                    </ul>
+                    <button class="btn" onclick="selectPackage('برنامج الناشئين', '8 حصص', '500', 'EGP'); showSection('payment')">اشترك الآن</button>
+                </div>
+                <div class="card">
+                    <h3>برنامج الشباب</h3>
+                    <ul>
+                        <li>500 جنيه / 8 حصة</li>
+                        <li>800 جنيه / 12 حصة</li>
+                        <li>1200 جنيه / 16 حصة</li>
+                    </ul>
+                    <button class="btn" onclick="selectPackage('برنامج الشباب', '12 حصة', '800', 'EGP'); showSection('payment')">اشترك الآن</button>
+                </div>
+                <div class="card">
+                    <h3>برنامج الكبار</h3>
+                    <ul>
+                        <li>500 جنيه / 8 حصة</li>
+                        <li>800 جنيه / 12 حصة</li>
+                        <li>1200 جنيه / 16 حصة</li>
+                    </ul>
+                    <button class="btn" onclick="selectPackage('برنامج الكبار', '16 حصة', '1200', 'EGP'); showSection('payment')">اشترك الآن</button>
+                </div>
+            </div>
+            
+            <!-- قسم دول الخليج -->
+            <div class="gulf-section">
+                <div class="gulf-header">
+                    <h3><i class="fas fa-globe-asia"></i> باقات خاصة لدول الخليج</h3>
+                    <p>نفس الباقات المتوفرة في مصر ولكن بالعملات المحلية لدول الخليج العربي</p>
+                </div>
+                
+                <div class="currency-selector">
+                    <button class="currency-btn active" onclick="changeCurrency('SAR', 'ريال سعودي')">
+                        <i class="fas fa-money-bill-wave"></i> السعودية (ريال)
+                    </button>
+                    <button class="currency-btn" onclick="changeCurrency('AED', 'درهم إماراتي')">
+                        <i class="fas fa-money-bill-wave"></i> الإمارات (درهم)
+                    </button>
+                    <button class="currency-btn" onclick="changeCurrency('QAR', 'ريال قطري')">
+                        <i class="fas fa-money-bill-wave"></i> قطر (ريال)
+                    </button>
+                    <button class="currency-btn" onclick="changeCurrency('KWD', 'دينار كويتي')">
+                        <i class="fas fa-money-bill-wave"></i> الكويت (دينار)
+                    </button>
+                    <button class="currency-btn" onclick="changeCurrency('BHD', 'دينار بحريني')">
+                        <i class="fas fa-money-bill-wave"></i> البحرين (دينار)
+                    </button>
+                    <button class="currency-btn" onclick="changeCurrency('OMR', 'ريال عماني')">
+                        <i class="fas fa-money-bill-wave"></i> عمان (ريال)
+                    </button>
+                </div>
+                
+                <div class="gulf-programs">
+                    <div class="card gulf">
+                        <h3>برنامج الناشئين</h3>
+                        <ul>
+                            <li id="gulf-young-1">100 ريال سعودي / 8 حصة</li>
+                            <li id="gulf-young-2">160 ريال سعودي / 12 حصة</li>
+                            <li id="gulf-young-3">240 ريال سعودي / 16 حصة</li>
+                        </ul>
+                        <button class="btn gulf" onclick="selectGulfPackage('برنامج الناشئين', '8 حصص', '100', 'SAR', 'ريال سعودي'); showSection('payment')">اشترك الآن</button>
+                    </div>
+                    <div class="card gulf">
+                        <h3>برنامج الشباب</h3>
+                        <ul>
+                            <li id="gulf-youth-1">100 ريال سعودي / 8 حصة</li>
+                            <li id="gulf-youth-2">160 ريال سعودي / 12 حصة</li>
+                            <li id="gulf-youth-3">240 ريال سعودي / 16 حصة</li>
+                        </ul>
+                        <button class="btn gulf" onclick="selectGulfPackage('برنامج الشباب', '12 حصة', '160', 'SAR', 'ريال سعودي'); showSection('payment')">اشترك الآن</button>
+                    </div>
+                    <div class="card gulf">
+                        <h3>برنامج الكبار</h3>
+                        <ul>
+                            <li id="gulf-adult-1">100 ريال سعودي / 8 حصة</li>
+                            <li id="gulf-adult-2">160 ريال سعودي / 12 حصة</li>
+                            <li id="gulf-adult-3">240 ريال سعودي / 16 حصة</li>
+                        </ul>
+                        <button class="btn gulf" onclick="selectGulfPackage('برنامج الكبار', '16 حصة', '240', 'SAR', 'ريال سعودي'); showSection('payment')">اشترك الآن</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- قسم الدفع -->
+<section id="payment">
+    <h2>طرق الدفع الآمنة</h2>
+    
+    <div class="payment-section">
+        <div class="payment-grid">
+            <!-- طرق الدفع -->
+            <div>
+                <h3>اختر طريقة الدفع</h3>
+                <p>اختر طريقة الدفع المناسبة لك لاستكمال عملية الشراء</p>
+                
+                <div class="pay-options">
+                    <div class="payment-method" onclick="selectPaymentMethod('الحساب البنكي')">
+                        <i class="fas fa-university payment-icon bank-icon"></i>
+                        <h3><i class="fas fa-building"></i> الحساب البنكي</h3>
+                        <p>تحويل بنكي آمن عبر البنوك المحلية</p>
+                    </div>
+                    
+                    <div class="payment-method" onclick="selectPaymentMethod('فودافون كاش')">
+                        <i class="fas fa-mobile-alt payment-icon vodafone-icon"></i>
+                        <h3><i class="fas fa-bolt"></i> فودافون كاش</h3>
+                        <p>دفع سريع عبر محفظة فودافون النقالة</p>
+                    </div>
+                    
+                    <div class="payment-method" onclick="selectPaymentMethod('اتصالات كاش')">
+                        <i class="fas fa-sim-card payment-icon etisalat-icon"></i>
+                        <h3><i class="fas fa-wifi"></i> اتصالات كاش</h3>
+                        <p>دفع عبر محفظة اتصالات النقالة</p>
+                    </div>
+                    
+                    <div class="payment-method" onclick="selectPaymentMethod('أورنج كاش')">
+                        <i class="fas fa-wallet payment-icon orange-icon"></i>
+                        <h3><i class="fas fa-credit-card"></i> أورنج كاش</h3>
+                        <p>دفع عبر محفظة أورنج النقالة</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- تفاصيل الدفع -->
+            <div>
+                <div id="paymentDetails" class="payment-details">
+                    <div class="payment-info">
+                        <h3>تفاصيل التحويل</h3>
+                        
+                        <div id="bankDetails">
+                            <div class="transfer-networks">
+                                <div class="network-badge instapay">
+                                    <i class="fas fa-exchange-alt"></i>
+                                    <span>InstaPay</span>
+                                </div>
+                                <div class="network-badge">
+                                    <i class="fas fa-money-transfer"></i>
+                                    <span>تحويل بنكي</span>
+                                </div>
+                            </div>
+                            
+                            <div class="account-details">
+                                <span class="label">اسم البنك:</span>
+                                <span class="value">البنك الأهلي المصري</span>
+                                <button class="copy-btn" onclick="copyToClipboard('البنك الأهلي المصري')">نسخ</button>
+                            </div>
+                            <div class="account-details">
+                                <span class="label">رقم الحساب:</span>
+                                <span class="value">01548796543210</span>
+                                <button class="copy-btn" onclick="copyToClipboard('01548796543210')">نسخ</button>
+                            </div>
+                            <div class="account-details">
+                                <span class="label">اسم صاحب الحساب:</span>
+                                <span class="value">أكاديمية الرحمن لتعليم القرآن</span>
+                                <button class="copy-btn" onclick="copyToClipboard('أكاديمية الرحمن لتعليم القرآن')">نسخ</button>
+                            </div>
+                            <div class="account-details">
+                                <span class="label">الرقم الدولي (IBAN):</span>
+                                <span class="value">EG38000101548796543210</span>
+                                <button class="copy-btn" onclick="copyToClipboard('EG38000101548796543210')">نسخ</button>
+                            </div>
+                        </div>
+                        
+                        <div id="vodafoneDetails" style="display: none;">
+                            <div class="transfer-networks">
+                                <div class="network-badge vodafone">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>Vodafone Cash</span>
+                                </div>
+                            </div>
+                            
+                            <div class="account-details">
+                                <span class="label">رقم فودافون كاش:</span>
+                                <span class="value">01098765432</span>
+                                <button class="copy-btn" onclick="copyToClipboard('01098765432')">نسخ</button>
+                            </div>
+                        </div>
+                        
+                        <div id="etisalatDetails" style="display: none;">
+                            <div class="transfer-networks">
+                                <div class="network-badge etisalat">
+                                    <i class="fas fa-sim-card"></i>
+                                    <span>Etisalat Cash</span>
+                                </div>
+                            </div>
+                            
+                            <div class="account-details">
+                                <span class="label">رقم اتصالات كاش:</span>
+                                <span class="value">01112345678</span>
+                                <button class="copy-btn" onclick="copyToClipboard('01112345678')">نسخ</button>
+                            </div>
+                        </div>
+                        
+                        <div id="orangeDetails" style="display: none;">
+                            <div class="transfer-networks">
+                                <div class="network-badge orange">
+                                    <i class="fas fa-orange"></i>
+                                    <span>Orange Cash</span>
+                                </div>
+                            </div>
+                            
+                            <div class="account-details">
+                                <span class="label">رقم أورنج كاش:</span>
+                                <span class="value">01234567890</span>
+                                <button class="copy-btn" onclick="copyToClipboard('01234567890')">نسخ</button>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-instructions">
+                            <h4>تعليمات التحويل:</h4>
+                            <ol class="payment-steps">
+                                <li>قم بإجراء التحويل إلى الرقم أو الحساب المحدد أعلاه</li>
+                                <li>احتفظ بصورة من إيصال التحويل</li>
+                                <li>أدخل بيانات التحويل في النموذج أدناه لتأكيد الدفع</li>
+                                <li>سيتم تفعيل اشتراكك خلال 24 ساعة من تأكيد التحويل</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <!-- نموذج تأكيد الدفع -->
+                    <div class="confirmation-form">
+                        <h3>تأكيد عملية الدفع</h3>
+                        <form id="confirmationForm" onsubmit="confirmPayment(event)">
+                            <input type="hidden" id="selectedPackage" value="">
+                            <input type="hidden" id="selectedPackageName" value="">
+                            <input type="hidden" id="selectedPackageSessions" value="">
+                            <input type="hidden" id="selectedPackagePrice" value="">
+                            <input type="hidden" id="selectedPackageCurrency" value="">
+                            <input type="hidden" id="selectedPackageCurrencyName" value="">
+                            <input type="hidden" id="selectedMethod" value="">
+                            
+                            <div class="form-group">
+                                <label for="name">الاسم بالكامل</label>
+                                <input type="text" id="name" required placeholder="أدخل اسمك بالكامل">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">رقم الهاتف</label>
+                                <input type="tel" id="phone" required placeholder="أدخل رقم هاتفك">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transferDate">تاريخ التحويل</label>
+                                <input type="date" id="transferDate" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transferAmount">مبلغ التحويل</label>
+                                <input type="number" id="transferAmount" required placeholder="أدخل المبلغ المحول">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transferNumber">رقم العملية (إن وجد)</label>
+                                <input type="text" id="transferNumber" placeholder="أدخل رقم المرجع أو العملية">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transferProof">صورة إيصال التحويل (اختياري)</label>
+                                <input type="file" id="transferProof" accept="image/*">
+                            </div>
+                            
+                            <button type="submit" class="btn submit-btn">تأكيد الدفع</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- رسالة النجاح -->
+                <div id="successMessage" class="success-message">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>تمت عملية الدفع بنجاح!</h3>
+                    <p>شكراً لك على ثقتك بأكاديمية الرحمن. سيتم التواصل معك خلال 24 ساعة لتأكيد التحويل وتفعيل اشتراكك.</p>
+                    <p>رقم المرجع: <strong id="referenceNumber"></strong></p>
+                    <button class="btn" onclick="showSubscriptionDetails()">عرض تفاصيل الاشتراك</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- قسم عن الأكاديمية -->
+        <section id="about">
+            <h2>عن الأكاديمية</h2>
+            <div class="about">
+                <p>
+                    أكاديمية الرحمن لتعليم القرآن الكريم وعلومه هي منصة تعليمية متميزة تهدف إلى ربط المسلمين بكتاب الله العظيم،
+                    وتحفيظهم آياته بالتجويد الصحيح. نؤمن أن القرآن حياة، فهو هدى ونور وسكينة للمؤمنين.
+                </p>
+                <p>
+                    تحت إشراف الشيخ <strong>أحمد إيهاب السقا</strong>، نقدم برامج للناشئين والشباب والكبار،
+                    حيث نركز على الجمع بين الحفظ والفهم، مع المتابعة المستمرة والتحفيز.
+                </p>
+                <p>
+                    رؤيتنا أن نربي جيلاً يعيش بالقرآن خُلقًا وسلوكًا، ويكون منارة خير في المجتمع.
+                </p>
+            </div>
+        </section>
+
+        <!-- قسم التواصل -->
+        <section id="contact">
+            <h2>تواصل معنا</h2>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>هاتف</h3>
+                    <p>+201142211937</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>بريد إلكتروني</h3>
+                    <p>ahmedmaher4200266@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>عنوان</h3>
+                    <p>محافظة البحيرة_مركز أبو المطامير _قرية ال19 اللحوم</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+        </div>
+        <p>تطوير وتصميم: المهندس أحمد ماهر عبد الهادي</p>
+        <p>جميع الحقوق محفوظة © 2025</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
